@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useEffect, useRef } from 'react';
@@ -82,30 +83,29 @@ export default function HeadphoneModel({ mainColor = '#FFB7C5' }: HeadphoneModel
     headband.rotation.z = -Math.PI;
     headphoneGroup.add(headband);
 
-    // 2. Cat Ears - Positioned firmly at the top
-    const earShape = new THREE.ConeGeometry(0.5, 0.8, 32);
-    const earY = 2.2; // Adjusted to sit on top of the arc
+    // 2. Cat Ears - Positioned at the BOTTOM (requested)
+    const earShape = new THREE.ConeGeometry(0.4, 0.7, 32);
     
-    // Left Ear
+    // Left Ear (Attached to bottom of left earcup)
     const leftEar = new THREE.Mesh(earShape, mainMaterial);
-    leftEar.position.set(-0.7, earY + 0.4, 0);
-    leftEar.rotation.z = 0.3;
+    leftEar.position.set(-2.1, -1.5, 0);
+    leftEar.rotation.z = Math.PI - 0.2;
     headphoneGroup.add(leftEar);
 
-    const leftLed = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.5, 32), ledMaterial);
-    leftLed.position.set(-0.7, earY + 0.35, 0.1);
-    leftLed.rotation.z = 0.3;
+    const leftLed = new THREE.Mesh(new THREE.ConeGeometry(0.25, 0.4, 32), ledMaterial);
+    leftLed.position.set(-2.1, -1.5, 0.1);
+    leftLed.rotation.z = Math.PI - 0.2;
     headphoneGroup.add(leftLed);
 
-    // Right Ear
+    // Right Ear (Attached to bottom of right earcup)
     const rightEar = new THREE.Mesh(earShape, mainMaterial);
-    rightEar.position.set(0.7, earY + 0.4, 0);
-    rightEar.rotation.z = -0.3;
+    rightEar.position.set(2.1, -1.5, 0);
+    rightEar.rotation.z = Math.PI + 0.2;
     headphoneGroup.add(rightEar);
 
-    const rightLed = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.5, 32), ledMaterial);
-    rightLed.position.set(0.7, earY + 0.35, 0.1);
-    rightLed.rotation.z = -0.3;
+    const rightLed = new THREE.Mesh(new THREE.ConeGeometry(0.25, 0.4, 32), ledMaterial);
+    rightLed.position.set(2.1, -1.5, 0.1);
+    rightLed.rotation.z = Math.PI + 0.2;
     headphoneGroup.add(rightLed);
 
     // 3. Earcups (Large, rounded)
@@ -162,15 +162,15 @@ export default function HeadphoneModel({ mainColor = '#FFB7C5' }: HeadphoneModel
     headphoneGroup.add(createPaw(2.1));
 
     // 6. Realistic Ports & Buttons
-    // AUX Jack (Bottom of left earcup)
+    // AUX Jack (Bottom of left earcup, adjusted to make room for ears)
     const auxJack = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.1, 16), portMaterial);
-    auxJack.position.set(-2.1, -0.9, 0.3);
+    auxJack.position.set(-2.1, -0.9, 0.5);
     auxJack.rotation.x = Math.PI / 2;
     headphoneGroup.add(auxJack);
 
-    // USB-C Charger (Bottom of right earcup)
+    // USB-C Charger (Bottom of right earcup, adjusted)
     const chargerSlot = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.06, 0.1), portMaterial);
-    chargerSlot.position.set(2.1, -0.9, 0.3);
+    chargerSlot.position.set(2.1, -0.9, 0.5);
     chargerSlot.rotation.x = Math.PI / 2;
     headphoneGroup.add(chargerSlot);
 
