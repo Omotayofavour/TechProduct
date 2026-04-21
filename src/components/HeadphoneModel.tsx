@@ -77,10 +77,11 @@ export default function HeadphoneModel({ mainColor = '#FFB7C5' }: HeadphoneModel
 
     const portMaterial = new THREE.MeshBasicMaterial({ color: 0x1a1a1a });
 
-    // 1. Headband (Thick, rounded)
+    // 1. Headband (Thick, rounded) - ARC AT THE TOP
     const headbandGeom = new THREE.TorusGeometry(2.3, 0.22, 16, 100, Math.PI);
     const headband = new THREE.Mesh(headbandGeom, mainMaterial);
-    headband.rotation.z = -Math.PI;
+    // Setting rotation.z to 0 keeps the arc in the upper hemisphere
+    headband.rotation.z = 0; 
     headphoneGroup.add(headband);
 
     // 2. Cat Ears - Positioned at the TOP
