@@ -50,7 +50,7 @@ Key Features:
 
 The user is specifically interested in the "{{{featureOfInterest}}}" aspect of {{{productName}}}.
 
-Generate a compelling, tailored marketing description (1-2 paragraphs) that highlights how {{{productName}}} excels in the user's "{{{featureOfInterest}}}" area of interest. Focus on the playful, cute, and modern aspects of the design. Use emojis sparingly but effectively. Ensure the tone is bubbly, persuasive, and modern.
+Generate a compelling, tailored marketing description (1-2 paragraphs) that highlights how {{{productName}}} excels in the user's "{{{featureOfInterest}}}" area of interest. Focus on the playful, cute, and modern aspects of the design. Use emojis sparingly but effectively (e.g. ✨, 💖, 🎧). Ensure the tone is bubbly, persuasive, and modern.
 
 Your response should be in the form of a JSON object with a single field: 'tailoredDescription'.`,
 });
