@@ -28,7 +28,7 @@ const DynamicFeatureHighlightInputSchema = z.object({
 export type DynamicFeatureHighlightInput = z.infer<typeof DynamicFeatureHighlightInputSchema>;
 
 const DynamicFeatureHighlightOutputSchema = z.object({
-  tailoredDescription: z.string().describe('A compelling, tailored description of how the AuraPods meet the user\u0027s needs in the specified area of interest.'),
+  tailoredDescription: z.string().describe('A compelling, tailored description of how the AuraPods meet the user\'s needs in the specified area of interest.'),
 });
 export type DynamicFeatureHighlightOutput = z.infer<typeof DynamicFeatureHighlightOutputSchema>;
 
@@ -40,7 +40,7 @@ const dynamicFeatureHighlightPrompt = ai.definePrompt({
   name: 'dynamicFeatureHighlightPrompt',
   input: { schema: DynamicFeatureHighlightInputSchema },
   output: { schema: DynamicFeatureHighlightOutputSchema },
-  prompt: `You are an expert marketing copywriter for ${DynamicFeatureHighlightInputSchema.shape.productName.getDefault()}. Your goal is to create attractive and modern marketing copy.
+  prompt: `You are an expert marketing copywriter for {{{productName}}}. Your goal is to create attractive and modern marketing copy.
 
 Product Name: {{{productName}}}
 General Product Description: {{{productDescription}}}
@@ -48,9 +48,9 @@ Key Features:
 {{#each keyFeatures}}- {{{this}}}
 {{/each}}
 
-The user is specifically interested in the "{{{featureOfInterest}}}" aspect of the ${DynamicFeatureHighlightInputSchema.shape.productName.getDefault()}.
+The user is specifically interested in the "{{{featureOfInterest}}}" aspect of {{{productName}}}.
 
-Generate a compelling, tailored marketing description (1-2 paragraphs) that highlights how the ${DynamicFeatureHighlightInputSchema.shape.productName.getDefault()} excels in the user's "{{{featureOfInterest}}}" area of interest. Focus solely on this specific feature and its benefits, ensuring the tone is modern, attractive, and persuasive. Do not repeat the general product description; instead, elaborate on the selected feature using details from the key features provided.
+Generate a compelling, tailored marketing description (1-2 paragraphs) that highlights how {{{productName}}} excels in the user's "{{{featureOfInterest}}}" area of interest. Focus solely on this specific feature and its benefits, ensuring the tone is modern, attractive, and persuasive. Do not repeat the general product description; instead, elaborate on the selected feature using details from the key features provided.
 
 Your response should be in the form of a JSON object with a single field: 'tailoredDescription'.`,
 });
