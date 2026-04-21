@@ -74,35 +74,38 @@ export default function HeadphoneModel({ mainColor = '#FFB7C5' }: HeadphoneModel
       emissiveIntensity: 2,
     });
 
+    const portMaterial = new THREE.MeshBasicMaterial({ color: 0x1a1a1a });
+
     // 1. Headband (Thick, rounded)
-    const headbandGeom = new THREE.TorusGeometry(2.3, 0.18, 16, 100, Math.PI);
+    const headbandGeom = new THREE.TorusGeometry(2.3, 0.22, 16, 100, Math.PI);
     const headband = new THREE.Mesh(headbandGeom, mainMaterial);
     headband.rotation.z = -Math.PI;
     headphoneGroup.add(headband);
 
-    // 2. Cat Ears
+    // 2. Cat Ears - Positioned firmly at the top
     const earShape = new THREE.ConeGeometry(0.5, 0.8, 32);
+    const earY = 2.2; // Adjusted to sit on top of the arc
     
     // Left Ear
     const leftEar = new THREE.Mesh(earShape, mainMaterial);
-    leftEar.position.set(-0.8, 2.5, 0);
-    leftEar.rotation.z = 0.2;
+    leftEar.position.set(-0.7, earY + 0.4, 0);
+    leftEar.rotation.z = 0.3;
     headphoneGroup.add(leftEar);
 
     const leftLed = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.5, 32), ledMaterial);
-    leftLed.position.set(-0.8, 2.45, 0.1);
-    leftLed.rotation.z = 0.2;
+    leftLed.position.set(-0.7, earY + 0.35, 0.1);
+    leftLed.rotation.z = 0.3;
     headphoneGroup.add(leftLed);
 
     // Right Ear
     const rightEar = new THREE.Mesh(earShape, mainMaterial);
-    rightEar.position.set(0.8, 2.5, 0);
-    rightEar.rotation.z = -0.2;
+    rightEar.position.set(0.7, earY + 0.4, 0);
+    rightEar.rotation.z = -0.3;
     headphoneGroup.add(rightEar);
 
     const rightLed = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.5, 32), ledMaterial);
-    rightLed.position.set(0.8, 2.45, 0.1);
-    rightLed.rotation.z = -0.2;
+    rightLed.position.set(0.7, earY + 0.35, 0.1);
+    rightLed.rotation.z = -0.3;
     headphoneGroup.add(rightLed);
 
     // 3. Earcups (Large, rounded)
@@ -133,7 +136,7 @@ export default function HeadphoneModel({ mainColor = '#FFB7C5' }: HeadphoneModel
     rightCushion.position.x = 1.8;
     headphoneGroup.add(rightCushion);
 
-    // 5. Paw Print Decoration (Simplified)
+    // 5. Paw Print Decoration
     const pawBaseGeom = new THREE.CircleGeometry(0.3, 32);
     const pawToeGeom = new THREE.CircleGeometry(0.1, 32);
 
@@ -157,6 +160,26 @@ export default function HeadphoneModel({ mainColor = '#FFB7C5' }: HeadphoneModel
 
     headphoneGroup.add(createPaw(-2.1));
     headphoneGroup.add(createPaw(2.1));
+
+    // 6. Realistic Ports & Buttons
+    // AUX Jack (Bottom of left earcup)
+    const auxJack = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.1, 16), portMaterial);
+    auxJack.position.set(-2.1, -0.9, 0.3);
+    auxJack.rotation.x = Math.PI / 2;
+    headphoneGroup.add(auxJack);
+
+    // USB-C Charger (Bottom of right earcup)
+    const chargerSlot = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.06, 0.1), portMaterial);
+    chargerSlot.position.set(2.1, -0.9, 0.3);
+    chargerSlot.rotation.x = Math.PI / 2;
+    headphoneGroup.add(chargerSlot);
+
+    // Power Button (Side of right earcup)
+    const powerBtn = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.05, 16), whiteMaterial);
+    powerBtn.position.set(2.1, -0.6, 0.9);
+    powerBtn.rotation.z = Math.PI / 2;
+    powerBtn.rotation.y = Math.PI / 4;
+    headphoneGroup.add(powerBtn);
 
     scene.add(headphoneGroup);
 
