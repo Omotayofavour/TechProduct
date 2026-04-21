@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import HeadphoneModel from '@/components/HeadphoneModel';
 import AiFeatureHighlighter from '@/components/AiFeatureHighlighter';
+import { useToast } from "@/hooks/use-toast";
 import { 
   ShoppingBag, 
   ChevronRight, 
@@ -17,7 +18,8 @@ import {
   Zap,
   Globe,
   Music4,
-  Palette
+  Palette,
+  Play
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -32,13 +34,21 @@ const headphoneColors = [
 export default function Home() {
   const [activeColor, setActiveColor] = useState(headphoneColors[0]);
   const heroImg = PlaceHolderImages.find(img => img.id === 'aurapods-hero');
+  const { toast } = useToast();
+
+  const handleAction = (title: string) => {
+    toast({
+      title: `${title} initiated`,
+      description: "Our store system is currently in preview mode. Stay tuned!",
+    });
+  };
 
   return (
     <div className="min-h-screen bg-background selection:bg-primary selection:text-white">
       {/* Navigation */}
       <nav className="fixed top-0 w-full z-50 glass border-b border-white/5">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-          <div className="flex items-center gap-2 group cursor-pointer">
+          <div className="flex items-center gap-2 group cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
             <div className="size-10 bg-primary rounded-xl flex items-center justify-center transition-transform group-hover:rotate-12">
               <Music4 className="text-white size-6" />
             </div>
@@ -51,7 +61,11 @@ export default function Home() {
             <a href="#specs" className="hover:text-primary transition-colors">Specifications</a>
           </div>
 
-          <Button size="lg" className="rounded-full px-8 bg-primary hover:bg-primary/90">
+          <Button 
+            size="lg" 
+            className="rounded-full px-8 bg-primary hover:bg-primary/90"
+            onClick={() => handleAction("Pre-order")}
+          >
             Pre-order
           </Button>
         </div>
@@ -79,11 +93,21 @@ export default function Home() {
               Experience sound without boundaries. Engineered for the purists, designed for the dreamers.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 pt-4">
-              <Button size="lg" className="h-14 px-10 rounded-full text-lg font-bold">
+              <Button 
+                size="lg" 
+                className="h-14 px-10 rounded-full text-lg font-bold"
+                onClick={() => document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' })}
+              >
                 Get Started
                 <ChevronRight className="ml-2 size-5" />
               </Button>
-              <Button size="lg" variant="outline" className="h-14 px-10 rounded-full text-lg border-white/10 hover:bg-white/5">
+              <Button 
+                size="lg" 
+                variant="outline" 
+                className="h-14 px-10 rounded-full text-lg border-white/10 hover:bg-white/5"
+                onClick={() => handleAction("Watch Film")}
+              >
+                <Play className="mr-2 size-4 fill-current" />
                 Watch Film
               </Button>
             </div>
@@ -186,7 +210,12 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-              <Button size="lg" variant="link" className="px-0 text-primary text-lg group">
+              <Button 
+                size="lg" 
+                variant="link" 
+                className="px-0 text-primary text-lg group"
+                onClick={() => handleAction("Deep dive")}
+              >
                 Deep dive into engineering
                 <ArrowRight className="ml-2 group-hover:translate-x-2 transition-transform" />
               </Button>
@@ -273,7 +302,11 @@ export default function Home() {
             Available in 5 premium finishes. Ships with a premium protective case and lossless audio cable.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-6 pt-4">
-            <Button size="lg" className="h-16 px-12 rounded-full text-xl font-bold bg-primary hover:bg-primary/90 shadow-2xl shadow-primary/20">
+            <Button 
+              size="lg" 
+              className="h-16 px-12 rounded-full text-xl font-bold bg-primary hover:bg-primary/90 shadow-2xl shadow-primary/20"
+              onClick={() => handleAction("Purchase")}
+            >
               Buy Now — $349
               <ShoppingBag className="ml-2 size-6" />
             </Button>
@@ -307,19 +340,19 @@ export default function Home() {
             <div>
               <h4 className="font-bold mb-6">Product</h4>
               <ul className="space-y-4 text-muted-foreground">
-                <li className="hover:text-primary cursor-pointer transition-colors">AuraPods Pro</li>
-                <li className="hover:text-primary cursor-pointer transition-colors">Compare Models</li>
-                <li className="hover:text-primary cursor-pointer transition-colors">Accessories</li>
-                <li className="hover:text-primary cursor-pointer transition-colors">Refurbished</li>
+                <li onClick={() => handleAction("AuraPods Pro")} className="hover:text-primary cursor-pointer transition-colors">AuraPods Pro</li>
+                <li onClick={() => handleAction("Compare")} className="hover:text-primary cursor-pointer transition-colors">Compare Models</li>
+                <li onClick={() => handleAction("Accessories")} className="hover:text-primary cursor-pointer transition-colors">Accessories</li>
+                <li onClick={() => handleAction("Refurbished")} className="hover:text-primary cursor-pointer transition-colors">Refurbished</li>
               </ul>
             </div>
             <div>
               <h4 className="font-bold mb-6">Support</h4>
               <ul className="space-y-4 text-muted-foreground">
-                <li className="hover:text-primary cursor-pointer transition-colors">Contact Support</li>
-                <li className="hover:text-primary cursor-pointer transition-colors">Manuals</li>
-                <li className="hover:text-primary cursor-pointer transition-colors">Warranty</li>
-                <li className="hover:text-primary cursor-pointer transition-colors">Store Locator</li>
+                <li onClick={() => handleAction("Support")} className="hover:text-primary cursor-pointer transition-colors">Contact Support</li>
+                <li onClick={() => handleAction("Manuals")} className="hover:text-primary cursor-pointer transition-colors">Manuals</li>
+                <li onClick={() => handleAction("Warranty")} className="hover:text-primary cursor-pointer transition-colors">Warranty</li>
+                <li onClick={() => handleAction("Store")} className="hover:text-primary cursor-pointer transition-colors">Store Locator</li>
               </ul>
             </div>
           </div>
