@@ -1,4 +1,7 @@
-import React from 'react';
+
+"use client";
+
+import React, { useState } from 'react';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -13,14 +16,22 @@ import {
   Shield, 
   Zap,
   Globe,
-  Music4
+  Music4,
+  Palette
 } from 'lucide-react';
+import { cn } from '@/lib/utils';
+
+const headphoneColors = [
+  { name: 'Radiant Purple', value: '#9333E0', bgClass: 'bg-[#9333E0]' },
+  { name: 'Midnight Black', value: '#1A1A1A', bgClass: 'bg-[#1A1A1A]' },
+  { name: 'Platinum Silver', value: '#D1D5DB', bgClass: 'bg-[#D1D5DB]' },
+  { name: 'Navy Blue', value: '#1E3A8A', bgClass: 'bg-[#1E3A8A]' },
+  { name: 'Sand Beige', value: '#D2B48C', bgClass: 'bg-[#D2B48C]' },
+];
 
 export default function Home() {
+  const [activeColor, setActiveColor] = useState(headphoneColors[0]);
   const heroImg = PlaceHolderImages.find(img => img.id === 'aurapods-hero');
-  const lifestyleImg = PlaceHolderImages.find(img => img.id === 'aurapods-lifestyle');
-  const detailImg1 = PlaceHolderImages.find(img => img.id === 'aurapods-detail-1');
-  const detailImg2 = PlaceHolderImages.find(img => img.id === 'aurapods-detail-2');
 
   return (
     <div className="min-h-screen bg-background selection:bg-primary selection:text-white">
@@ -78,9 +89,36 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="relative aspect-square animate-in fade-in zoom-in-95 duration-1000">
-            <div className="absolute inset-0 bg-gradient-to-tr from-primary/30 to-transparent rounded-full blur-3xl opacity-50" />
-            <HeadphoneModel />
+          <div className="relative flex flex-col items-center">
+            <div className="relative aspect-square w-full animate-in fade-in zoom-in-95 duration-1000">
+              <div className="absolute inset-0 bg-gradient-to-tr from-primary/30 to-transparent rounded-full blur-3xl opacity-50" />
+              <HeadphoneModel mainColor={activeColor.value} />
+            </div>
+
+            {/* Color Picker Box */}
+            <div className="mt-8 glass p-6 rounded-[2rem] border-white/10 animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-500">
+              <div className="flex items-center gap-4 mb-4">
+                <Palette className="size-4 text-primary" />
+                <span className="text-xs font-bold uppercase tracking-widest text-white/60">Choose your style</span>
+              </div>
+              <div className="flex gap-4">
+                {headphoneColors.map((color) => (
+                  <button
+                    key={color.name}
+                    onClick={() => setActiveColor(color)}
+                    className={cn(
+                      "group relative size-12 rounded-full transition-all duration-300",
+                      activeColor.name === color.name ? "scale-110 ring-2 ring-primary ring-offset-4 ring-offset-background" : "hover:scale-105"
+                    )}
+                  >
+                    <div className={cn("size-full rounded-full border border-white/10", color.bgClass)} />
+                    <span className="absolute -bottom-10 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap text-[10px] font-bold uppercase tracking-tighter text-white/50">
+                      {color.name}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -111,9 +149,9 @@ export default function Home() {
               <div className="size-14 bg-primary/20 rounded-2xl flex items-center justify-center mb-6 text-primary group-hover:scale-110 transition-transform">
                 <Cpu className="size-7" />
               </div>
-              <h3 className="text-2xl font-bold mb-4">Apple A1 Chip</h3>
+              <h3 className="text-2xl font-bold mb-4">Custom Silicon</h3>
               <p className="text-muted-foreground">
-                Powered by custom-built silicon for ultra-low latency and lossless streaming.
+                Powered by custom-built chips for ultra-low latency and lossless streaming.
               </p>
             </div>
           </div>
@@ -124,8 +162,9 @@ export default function Home() {
       <section id="visualizer" className="py-24 relative">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-20 items-center">
-            <div className="order-2 lg:order-1 h-[500px] glass rounded-[3rem] p-4 overflow-hidden shadow-2xl">
-              <HeadphoneModel />
+            <div className="order-2 lg:order-1 h-[500px] glass rounded-[3rem] p-4 overflow-hidden shadow-2xl flex flex-col items-center">
+              <HeadphoneModel mainColor={activeColor.value} />
+              <div className="mb-4 text-xs font-medium text-white/30 uppercase tracking-[0.3em]">360° Interactive View</div>
             </div>
             <div className="order-1 lg:order-2 space-y-8">
               <div className="space-y-4">
@@ -139,7 +178,7 @@ export default function Home() {
                   "Aero-grade aluminum mesh",
                   "Memory foam ear cushions",
                   "Tension-free headband adjustment",
-                  "Signature Radiant Purple finish"
+                  `Signature ${activeColor.name} finish`
                 ].map((item, i) => (
                   <li key={i} className="flex items-center gap-3 text-lg font-medium">
                     <div className="size-2 bg-primary rounded-full" />
@@ -231,7 +270,7 @@ export default function Home() {
             <span className="text-primary">Sonic Journey.</span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-xl mx-auto">
-            Available in Radiant Purple. Ships with a premium protective case and lossless audio cable.
+            Available in 5 premium finishes. Ships with a premium protective case and lossless audio cable.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-6 pt-4">
             <Button size="lg" className="h-16 px-12 rounded-full text-xl font-bold bg-primary hover:bg-primary/90 shadow-2xl shadow-primary/20">
