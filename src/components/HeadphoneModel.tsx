@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useEffect, useRef } from 'react';
@@ -8,11 +7,10 @@ interface HeadphoneModelProps {
   mainColor?: string;
 }
 
-export default function HeadphoneModel({ mainColor = '#9333E0' }: HeadphoneModelProps) {
+export default function HeadphoneModel({ mainColor = '#FFB7C5' }: HeadphoneModelProps) {
   const mountRef = useRef<HTMLDivElement>(null);
   const colorRef = useRef(mainColor);
 
-  // Update color reference when prop changes for the animation loop
   useEffect(() => {
     colorRef.current = mainColor;
   }, [mainColor]);
@@ -28,7 +26,7 @@ export default function HeadphoneModel({ mainColor = '#9333E0' }: HeadphoneModel
     
     // Camera setup
     const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 1000);
-    camera.position.z = 7;
+    camera.position.set(0, 0, 8);
 
     // Renderer setup
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -37,82 +35,130 @@ export default function HeadphoneModel({ mainColor = '#9333E0' }: HeadphoneModel
     mountRef.current.appendChild(renderer.domElement);
 
     // Lights
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
     scene.add(ambientLight);
 
-    const mainLight = new THREE.DirectionalLight(0xffffff, 2);
+    const mainLight = new THREE.DirectionalLight(0xffffff, 1.5);
     mainLight.position.set(5, 5, 5);
     scene.add(mainLight);
 
-    const rimLight = new THREE.DirectionalLight(0xffffff, 1);
-    rimLight.position.set(-5, 2, -5);
-    scene.add(rimLight);
+    const softLight = new THREE.PointLight(0xffffff, 1);
+    softLight.position.set(-5, -2, 5);
+    scene.add(softLight);
 
-    // Sony-inspired Headphone Group
-    const headphone = new THREE.Group();
+    // Headphone Group
+    const headphoneGroup = new THREE.Group();
 
     // Materials
-    const headphoneMaterial = new THREE.MeshPhysicalMaterial({
+    const mainMaterial = new THREE.MeshPhysicalMaterial({
       color: new THREE.Color(colorRef.current),
-      metalness: 0.5,
-      roughness: 0.3,
-      clearcoat: 0.5,
+      metalness: 0.1,
+      roughness: 0.2,
+      clearcoat: 1.0,
       clearcoatRoughness: 0.1,
     });
 
-    const blackMaterial = new THREE.MeshPhysicalMaterial({
-      color: 0x111111,
-      metalness: 0.7,
-      roughness: 0.4,
+    const whiteMaterial = new THREE.MeshPhysicalMaterial({
+      color: 0xffffff,
+      roughness: 0.3,
     });
 
     const cushionMaterial = new THREE.MeshPhysicalMaterial({
-      color: 0x0a0a0a,
-      roughness: 0.9,
+      color: 0xfafafa,
+      roughness: 0.8,
     });
 
-    // Earcups (Flatter, sleeker Sony XM5 style)
-    const earcupGeom = new THREE.CylinderGeometry(1.3, 1.3, 0.7, 48);
-    const leftEarcup = new THREE.Mesh(earcupGeom, headphoneMaterial);
+    const ledMaterial = new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      emissive: 0xffffff,
+      emissiveIntensity: 2,
+    });
+
+    // 1. Headband (Thick, rounded)
+    const headbandGeom = new THREE.TorusGeometry(2.3, 0.18, 16, 100, Math.PI);
+    const headband = new THREE.Mesh(headbandGeom, mainMaterial);
+    headband.rotation.z = -Math.PI;
+    headphoneGroup.add(headband);
+
+    // 2. Cat Ears
+    const earShape = new THREE.ConeGeometry(0.5, 0.8, 32);
+    
+    // Left Ear
+    const leftEar = new THREE.Mesh(earShape, mainMaterial);
+    leftEar.position.set(-0.8, 2.5, 0);
+    leftEar.rotation.z = 0.2;
+    headphoneGroup.add(leftEar);
+
+    const leftLed = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.5, 32), ledMaterial);
+    leftLed.position.set(-0.8, 2.45, 0.1);
+    leftLed.rotation.z = 0.2;
+    headphoneGroup.add(leftLed);
+
+    // Right Ear
+    const rightEar = new THREE.Mesh(earShape, mainMaterial);
+    rightEar.position.set(0.8, 2.5, 0);
+    rightEar.rotation.z = -0.2;
+    headphoneGroup.add(rightEar);
+
+    const rightLed = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.5, 32), ledMaterial);
+    rightLed.position.set(0.8, 2.45, 0.1);
+    rightLed.rotation.z = -0.2;
+    headphoneGroup.add(rightLed);
+
+    // 3. Earcups (Large, rounded)
+    const earcupGeom = new THREE.CylinderGeometry(1.2, 1.2, 0.8, 64);
+    
+    // Left Earcup
+    const leftEarcup = new THREE.Mesh(earcupGeom, mainMaterial);
     leftEarcup.rotation.z = Math.PI / 2;
-    leftEarcup.position.x = -1.9;
-    headphone.add(leftEarcup);
+    leftEarcup.position.x = -2.1;
+    headphoneGroup.add(leftEarcup);
 
-    const rightEarcup = new THREE.Mesh(earcupGeom, headphoneMaterial);
+    // Right Earcup
+    const rightEarcup = new THREE.Mesh(earcupGeom, mainMaterial);
     rightEarcup.rotation.z = Math.PI / 2;
-    rightEarcup.position.x = 1.9;
-    headphone.add(rightEarcup);
+    rightEarcup.position.x = 2.1;
+    headphoneGroup.add(rightEarcup);
 
-    // Cushions
-    const cushionGeom = new THREE.TorusGeometry(1.05, 0.35, 16, 100);
+    // 4. Cushions
+    const cushionGeom = new THREE.TorusGeometry(0.9, 0.35, 16, 100);
+    
     const leftCushion = new THREE.Mesh(cushionGeom, cushionMaterial);
     leftCushion.rotation.y = Math.PI / 2;
-    leftCushion.position.x = -1.6;
-    headphone.add(leftCushion);
+    leftCushion.position.x = -1.8;
+    headphoneGroup.add(leftCushion);
 
     const rightCushion = new THREE.Mesh(cushionGeom, cushionMaterial);
     rightCushion.rotation.y = -Math.PI / 2;
-    rightCushion.position.x = 1.6;
-    headphone.add(rightCushion);
+    rightCushion.position.x = 1.8;
+    headphoneGroup.add(rightCushion);
 
-    // Headband (Thinner, single piece design)
-    const headbandGeom = new THREE.TorusGeometry(2.1, 0.12, 16, 100, Math.PI);
-    const headband = new THREE.Mesh(headbandGeom, headphoneMaterial);
-    headband.position.y = 0;
-    headband.rotation.z = -Math.PI;
-    headphone.add(headband);
+    // 5. Paw Print Decoration (Simplified)
+    const pawBaseGeom = new THREE.CircleGeometry(0.3, 32);
+    const pawToeGeom = new THREE.CircleGeometry(0.1, 32);
 
-    // Connecting pins
-    const pinGeom = new THREE.CylinderGeometry(0.08, 0.08, 0.6, 16);
-    const leftPin = new THREE.Mesh(pinGeom, blackMaterial);
-    leftPin.position.set(-1.9, 0.4, 0);
-    headphone.add(leftPin);
+    const createPaw = (x: number) => {
+      const paw = new THREE.Group();
+      const base = new THREE.Mesh(pawBaseGeom, whiteMaterial);
+      base.position.z = 0.41;
+      paw.add(base);
 
-    const rightPin = new THREE.Mesh(pinGeom, blackMaterial);
-    rightPin.position.set(1.9, 0.4, 0);
-    headphone.add(rightPin);
+      const toePositions = [[-0.2, 0.2], [0, 0.3], [0.2, 0.2]];
+      toePositions.forEach(pos => {
+        const toe = new THREE.Mesh(pawToeGeom, whiteMaterial);
+        toe.position.set(pos[0], pos[1], 0.41);
+        paw.add(toe);
+      });
+      
+      paw.position.x = x;
+      paw.rotation.y = x > 0 ? -Math.PI/2 : Math.PI/2;
+      return paw;
+    };
 
-    scene.add(headphone);
+    headphoneGroup.add(createPaw(-2.1));
+    headphoneGroup.add(createPaw(2.1));
+
+    scene.add(headphoneGroup);
 
     // Interaction state
     let mouseX = 0;
@@ -153,17 +199,19 @@ export default function HeadphoneModel({ mainColor = '#9333E0' }: HeadphoneModel
       const animationId = requestAnimationFrame(animate);
 
       // Smooth color transition
-      headphoneMaterial.color.lerp(new THREE.Color(colorRef.current), 0.1);
+      mainMaterial.color.lerp(new THREE.Color(colorRef.current), 0.1);
+      
+      // Glow pulse effect
+      ledMaterial.emissiveIntensity = 1.5 + Math.sin(Date.now() * 0.003) * 0.5;
 
       if (!isDragging) {
         targetX += (mouseX * 0.5 - targetX) * 0.05;
         targetY += (mouseY * 0.3 - targetY) * 0.05;
-        // Idle rotation
-        headphone.rotation.y += 0.005;
+        headphoneGroup.rotation.y += 0.005;
       }
 
-      headphone.rotation.y += (targetX - headphone.rotation.y) * 0.1;
-      headphone.rotation.x += (targetY - headphone.rotation.x) * 0.1;
+      headphoneGroup.rotation.y += (targetX - headphoneGroup.rotation.y) * 0.1;
+      headphoneGroup.rotation.x += (targetY - headphoneGroup.rotation.x) * 0.1;
 
       renderer.render(scene, camera);
       return animationId;
@@ -171,7 +219,6 @@ export default function HeadphoneModel({ mainColor = '#9333E0' }: HeadphoneModel
 
     const animationId = animate();
 
-    // Resize handling
     const handleResize = () => {
       if (!mountRef.current) return;
       const newWidth = mountRef.current.clientWidth;

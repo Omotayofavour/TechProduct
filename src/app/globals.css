@@ -4,26 +4,26 @@
 
 @layer base {
   :root {
-    --background: 285 11% 9%;
+    --background: 320 20% 8%;
     --foreground: 0 0% 100%;
-    --card: 285 11% 12%;
+    --card: 320 20% 12%;
     --card-foreground: 0 0% 100%;
-    --popover: 285 11% 10%;
+    --popover: 320 20% 10%;
     --popover-foreground: 0 0% 100%;
-    --primary: 273 75% 54%;
+    --primary: 330 100% 75%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 240 60% 50%;
+    --secondary: 260 80% 70%;
     --secondary-foreground: 0 0% 100%;
-    --muted: 285 11% 20%;
-    --muted-foreground: 285 5% 70%;
-    --accent: 273 75% 54%;
+    --muted: 320 20% 20%;
+    --muted-foreground: 320 5% 70%;
+    --accent: 330 100% 75%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 285 11% 20%;
-    --input: 285 11% 20%;
-    --ring: 273 75% 54%;
-    --radius: 0.75rem;
+    --border: 320 20% 20%;
+    --input: 320 20% 20%;
+    --ring: 330 100% 75%;
+    --radius: 1rem;
   }
 }
 
@@ -44,7 +44,7 @@
 }
 
 .gradient-text {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-secondary to-primary bg-[length:200%_auto] animate-shimmer;
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-secondary to-pink-300 bg-[length:200%_auto] animate-shimmer;
 }
 
 @keyframes shimmer {

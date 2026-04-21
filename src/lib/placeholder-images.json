@@ -2,27 +2,27 @@
   "placeholderImages": [
     {
       "id": "aurapods-hero",
-      "description": "Close up of premium purple headphones showing sleek texture",
-      "imageUrl": "https://picsum.photos/seed/aurapods1/1200/800",
-      "imageHint": "premium purple headphones"
+      "description": "Aesthetic close-up of pink cat-ear headphones",
+      "imageUrl": "https://picsum.photos/seed/aurapods-kawaii1/1200/800",
+      "imageHint": "kawaii pink headphones"
     },
     {
       "id": "aurapods-lifestyle",
-      "description": "A stylish person wearing purple headphones in a modern urban setting",
-      "imageUrl": "https://picsum.photos/seed/aurapods2/800/600",
-      "imageHint": "lifestyle headphones"
+      "description": "Trendy person wearing cute cat-ear headphones",
+      "imageUrl": "https://picsum.photos/seed/aurapods-kawaii2/800/600",
+      "imageHint": "cute lifestyle girl"
     },
     {
       "id": "aurapods-detail-1",
-      "description": "Macro shot of the soft ear cushion and stitching",
-      "imageUrl": "https://picsum.photos/seed/aurapods3/600/400",
-      "imageHint": "earphone cushion"
+      "description": "Macro shot of soft white padded cushions",
+      "imageUrl": "https://picsum.photos/seed/aurapods-kawaii3/600/400",
+      "imageHint": "soft headphone cushion"
     },
     {
       "id": "aurapods-detail-2",
-      "description": "The sleek headband adjustment mechanism with metallic accents",
-      "imageUrl": "https://picsum.photos/seed/aurapods4/600/400",
-      "imageHint": "headphone detail"
+      "description": "Glowing LED cat ear accent closeup",
+      "imageUrl": "https://picsum.photos/seed/aurapods-kawaii4/600/400",
+      "imageHint": "glowing cat ear"
     }
   ]
 }
