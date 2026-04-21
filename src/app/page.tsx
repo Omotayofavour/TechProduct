@@ -47,23 +47,23 @@ export default function Home() {
     <div className="min-h-screen bg-background selection:bg-primary selection:text-white">
       {/* Navigation */}
       <nav className="fixed top-0 w-full z-50 glass border-b border-white/5">
-        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 h-16 md:h-20 flex items-center justify-between">
           <div className="flex items-center gap-2 group cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-            <div className="size-10 bg-primary rounded-xl flex items-center justify-center transition-transform group-hover:rotate-12">
-              <Music4 className="text-white size-6" />
+            <div className="size-8 md:size-10 bg-primary rounded-xl flex items-center justify-center transition-transform group-hover:rotate-12">
+              <Music4 className="text-white size-5 md:size-6" />
             </div>
-            <span className="text-2xl font-bold tracking-tighter">AuraPods</span>
+            <span className="text-xl md:text-2xl font-bold tracking-tighter">AuraPods</span>
           </div>
           
-          <div className="hidden md:flex items-center gap-8 text-sm font-medium text-white/70">
+          <div className="hidden lg:flex items-center gap-8 text-sm font-medium text-white/70">
             <a href="#features" className="hover:text-primary transition-colors">Features</a>
             <a href="#visualizer" className="hover:text-primary transition-colors">Visualizer</a>
             <a href="#specs" className="hover:text-primary transition-colors">Specifications</a>
           </div>
 
           <Button 
-            size="lg" 
-            className="rounded-full px-8 bg-primary hover:bg-primary/90"
+            size="sm"
+            className="rounded-full px-6 md:px-8 bg-primary hover:bg-primary/90 md:h-11"
             onClick={() => handleAction("Pre-order")}
           >
             Pre-order
@@ -72,30 +72,30 @@ export default function Home() {
       </nav>
 
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden">
+      <section className="relative pt-24 pb-12 md:pt-48 md:pb-32 overflow-hidden">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-6xl h-full -z-10">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-primary/20 blur-[120px] rounded-full animate-pulse" />
-          <div className="absolute bottom-0 left-0 w-96 h-96 bg-secondary/20 blur-[120px] rounded-full animate-pulse delay-1000" />
+          <div className="absolute top-0 right-0 w-64 h-64 md:w-96 md:h-96 bg-primary/20 blur-[100px] md:blur-[120px] rounded-full animate-pulse" />
+          <div className="absolute bottom-0 left-0 w-64 h-64 md:w-96 md:h-96 bg-secondary/20 blur-[100px] md:blur-[120px] rounded-full animate-pulse delay-1000" />
         </div>
 
-        <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
-          <div className="space-y-8 animate-in fade-in slide-in-from-left-8 duration-700">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-bold uppercase tracking-[0.2em]">
+        <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <div className="space-y-6 md:space-y-8 animate-in fade-in slide-in-from-left-8 duration-700 text-center lg:text-left">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] mx-auto lg:mx-0">
               <span className="text-primary">New Release</span>
               <span className="w-1 h-1 bg-white/30 rounded-full" />
               <span>Series 1 Pro</span>
             </div>
-            <h1 className="text-6xl md:text-8xl font-extrabold leading-[0.9]">
+            <h1 className="text-4xl sm:text-6xl md:text-8xl font-extrabold leading-[1] md:leading-[0.9]">
               Sound That <br />
               <span className="gradient-text">Feels Like Home.</span>
             </h1>
-            <p className="text-xl text-muted-foreground max-w-md leading-relaxed">
+            <p className="text-base md:text-xl text-muted-foreground max-w-md mx-auto lg:mx-0 leading-relaxed">
               Experience sound without boundaries. Engineered for the purists, designed for the dreamers.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 pt-4">
+            <div className="flex flex-col sm:flex-row gap-4 pt-4 justify-center lg:justify-start">
               <Button 
                 size="lg" 
-                className="h-14 px-10 rounded-full text-lg font-bold"
+                className="h-12 md:h-14 px-8 md:px-10 rounded-full text-base md:text-lg font-bold"
                 onClick={() => document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' })}
               >
                 Get Started
@@ -104,7 +104,7 @@ export default function Home() {
               <Button 
                 size="lg" 
                 variant="outline" 
-                className="h-14 px-10 rounded-full text-lg border-white/10 hover:bg-white/5"
+                className="h-12 md:h-14 px-8 md:px-10 rounded-full text-base md:text-lg border-white/10 hover:bg-white/5"
                 onClick={() => handleAction("Watch Film")}
               >
                 <Play className="mr-2 size-4 fill-current" />
@@ -114,29 +114,31 @@ export default function Home() {
           </div>
 
           <div className="relative flex flex-col items-center">
-            <div className="relative aspect-square w-full animate-in fade-in zoom-in-95 duration-1000">
-              <div className="absolute inset-0 bg-gradient-to-tr from-primary/30 to-transparent rounded-full blur-3xl opacity-50" />
-              <HeadphoneModel mainColor={activeColor.value} />
+            <div className="relative w-full max-w-[500px] aspect-square animate-in fade-in zoom-in-95 duration-1000">
+              <div className="absolute inset-0 bg-gradient-to-tr from-primary/30 to-transparent rounded-full blur-3xl opacity-50 scale-75 md:scale-100" />
+              <div className="w-full h-full min-h-[300px] md:min-h-[450px]">
+                <HeadphoneModel mainColor={activeColor.value} />
+              </div>
             </div>
 
             {/* Color Picker Box */}
-            <div className="mt-8 glass p-6 rounded-[2rem] border-white/10 animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-500">
-              <div className="flex items-center gap-4 mb-4">
+            <div className="mt-8 glass p-4 md:p-6 rounded-[1.5rem] md:rounded-[2rem] border-white/10 animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-500 w-fit">
+              <div className="flex items-center gap-4 mb-3 md:mb-4 justify-center">
                 <Palette className="size-4 text-primary" />
-                <span className="text-xs font-bold uppercase tracking-widest text-white/60">Choose your style</span>
+                <span className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-white/60">Choose your style</span>
               </div>
-              <div className="flex gap-4">
+              <div className="flex gap-3 md:gap-4 justify-center">
                 {headphoneColors.map((color) => (
                   <button
                     key={color.name}
                     onClick={() => setActiveColor(color)}
                     className={cn(
-                      "group relative size-12 rounded-full transition-all duration-300",
+                      "group relative size-10 md:size-12 rounded-full transition-all duration-300",
                       activeColor.name === color.name ? "scale-110 ring-2 ring-primary ring-offset-4 ring-offset-background" : "hover:scale-105"
                     )}
                   >
                     <div className={cn("size-full rounded-full border border-white/10", color.bgClass)} />
-                    <span className="absolute -bottom-10 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap text-[10px] font-bold uppercase tracking-tighter text-white/50">
+                    <span className="absolute -bottom-10 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap text-[8px] md:text-[10px] font-bold uppercase tracking-tighter text-white/50 hidden md:block">
                       {color.name}
                     </span>
                   </button>
@@ -148,9 +150,9 @@ export default function Home() {
       </section>
 
       {/* Feature Grid */}
-      <section id="features" className="py-24 bg-black/20">
+      <section id="features" className="py-16 md:py-24 bg-black/20">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
             <div className="group p-8 rounded-3xl glass hover:border-primary/50 transition-all duration-500">
               <div className="size-14 bg-primary/20 rounded-2xl flex items-center justify-center mb-6 text-primary group-hover:scale-110 transition-transform">
                 <Speaker className="size-7" />
@@ -169,7 +171,7 @@ export default function Home() {
                 Six micro-sensors track ambient noise 200 times per second to provide pure isolation.
               </p>
             </div>
-            <div className="group p-8 rounded-3xl glass hover:border-primary/50 transition-all duration-500">
+            <div className="group p-8 rounded-3xl glass hover:border-primary/50 transition-all duration-500 md:col-span-2 lg:col-span-1">
               <div className="size-14 bg-primary/20 rounded-2xl flex items-center justify-center mb-6 text-primary group-hover:scale-110 transition-transform">
                 <Cpu className="size-7" />
               </div>
@@ -183,97 +185,101 @@ export default function Home() {
       </section>
 
       {/* 3D Visualizer Focus */}
-      <section id="visualizer" className="py-24 relative">
+      <section id="visualizer" className="py-16 md:py-24 relative">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="grid lg:grid-cols-2 gap-20 items-center">
-            <div className="order-2 lg:order-1 h-[500px] glass rounded-[3rem] p-4 overflow-hidden shadow-2xl flex flex-col items-center">
-              <HeadphoneModel mainColor={activeColor.value} />
-              <div className="mb-4 text-xs font-medium text-white/30 uppercase tracking-[0.3em]">360° Interactive View</div>
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+            <div className="order-2 lg:order-1 aspect-video lg:h-[500px] glass rounded-[2rem] md:rounded-[3rem] p-4 overflow-hidden shadow-2xl flex flex-col items-center">
+              <div className="w-full h-full">
+                <HeadphoneModel mainColor={activeColor.value} />
+              </div>
+              <div className="mb-4 text-[10px] font-medium text-white/30 uppercase tracking-[0.3em]">360° Interactive View</div>
             </div>
-            <div className="order-1 lg:order-2 space-y-8">
+            <div className="order-1 lg:order-2 space-y-6 md:space-y-8 text-center lg:text-left">
               <div className="space-y-4">
-                <h2 className="text-4xl md:text-5xl font-bold">Explore the Design.</h2>
-                <p className="text-xl text-muted-foreground leading-relaxed">
+                <h2 className="text-3xl md:text-5xl font-bold">Explore the Design.</h2>
+                <p className="text-base md:text-xl text-muted-foreground leading-relaxed">
                   Every curve, every material, every millimeter has been reconsidered to create the ultimate wearable audio piece. Rotate and discover the craftsmanship behind AuraPods.
                 </p>
               </div>
-              <ul className="space-y-4">
+              <ul className="space-y-4 inline-block text-left">
                 {[
                   "Aero-grade aluminum mesh",
                   "Memory foam ear cushions",
                   "Tension-free headband adjustment",
                   `Signature ${activeColor.name} finish`
                 ].map((item, i) => (
-                  <li key={i} className="flex items-center gap-3 text-lg font-medium">
+                  <li key={i} className="flex items-center gap-3 text-base md:text-lg font-medium">
                     <div className="size-2 bg-primary rounded-full" />
                     {item}
                   </li>
                 ))}
               </ul>
-              <Button 
-                size="lg" 
-                variant="link" 
-                className="px-0 text-primary text-lg group"
-                onClick={() => handleAction("Deep dive")}
-              >
-                Deep dive into engineering
-                <ArrowRight className="ml-2 group-hover:translate-x-2 transition-transform" />
-              </Button>
+              <div className="pt-4">
+                <Button 
+                  size="lg" 
+                  variant="link" 
+                  className="px-0 text-primary text-base md:text-lg group"
+                  onClick={() => handleAction("Deep dive")}
+                >
+                  Deep dive into engineering
+                  <ArrowRight className="ml-2 group-hover:translate-x-2 transition-transform" />
+                </Button>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* AI Storytelling Section */}
-      <section className="py-32 bg-black/40">
+      <section className="py-20 md:py-32 bg-black/40">
         <div className="max-w-7xl mx-auto px-6">
           <AiFeatureHighlighter />
         </div>
       </section>
 
       {/* Specs Section */}
-      <section id="specs" className="py-24">
+      <section id="specs" className="py-16 md:py-24">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="mb-16">
-            <h2 className="text-4xl font-bold mb-4">Technical Specifications</h2>
-            <div className="w-20 h-1.5 bg-primary rounded-full" />
+          <div className="mb-12 md:mb-16 text-center md:text-left">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">Technical Specifications</h2>
+            <div className="w-20 h-1.5 bg-primary rounded-full mx-auto md:mx-0" />
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
             <div className="space-y-6">
-              <h4 className="text-sm font-bold uppercase tracking-widest text-muted-foreground">Audio Technology</h4>
-              <div className="space-y-4">
-                <p className="text-lg font-medium">40mm Dynamic Driver</p>
-                <p className="text-lg font-medium">Active Noise Cancellation</p>
-                <p className="text-lg font-medium">Transparency Mode</p>
-                <p className="text-lg font-medium">Adaptive EQ</p>
+              <h4 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Audio Technology</h4>
+              <div className="space-y-3">
+                <p className="text-base md:text-lg font-medium">40mm Dynamic Driver</p>
+                <p className="text-base md:text-lg font-medium">Active Noise Cancellation</p>
+                <p className="text-base md:text-lg font-medium">Transparency Mode</p>
+                <p className="text-base md:text-lg font-medium">Adaptive EQ</p>
               </div>
             </div>
             <div className="space-y-6">
-              <h4 className="text-sm font-bold uppercase tracking-widest text-muted-foreground">Sensors</h4>
-              <div className="space-y-4">
-                <p className="text-lg font-medium">Optical Sensor</p>
-                <p className="text-lg font-medium">Position Sensor</p>
-                <p className="text-lg font-medium">Case-detect Sensor</p>
-                <p className="text-lg font-medium">Accelerometer</p>
+              <h4 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Sensors</h4>
+              <div className="space-y-3">
+                <p className="text-base md:text-lg font-medium">Optical Sensor</p>
+                <p className="text-base md:text-lg font-medium">Position Sensor</p>
+                <p className="text-base md:text-lg font-medium">Case-detect Sensor</p>
+                <p className="text-base md:text-lg font-medium">Accelerometer</p>
               </div>
             </div>
             <div className="space-y-6">
-              <h4 className="text-sm font-bold uppercase tracking-widest text-muted-foreground">Connectivity</h4>
-              <div className="space-y-4">
-                <p className="text-lg font-medium">Bluetooth 5.3</p>
-                <p className="text-lg font-medium">Multi-point Connection</p>
-                <p className="text-lg font-medium">USB-C Fast Charging</p>
-                <p className="text-lg font-medium">Lossless Audio Support</p>
+              <h4 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Connectivity</h4>
+              <div className="space-y-3">
+                <p className="text-base md:text-lg font-medium">Bluetooth 5.3</p>
+                <p className="text-base md:text-lg font-medium">Multi-point Connection</p>
+                <p className="text-base md:text-lg font-medium">USB-C Fast Charging</p>
+                <p className="text-base md:text-lg font-medium">Lossless Audio Support</p>
               </div>
             </div>
             <div className="space-y-6">
-              <h4 className="text-sm font-bold uppercase tracking-widest text-muted-foreground">Battery</h4>
-              <div className="space-y-4">
-                <p className="text-lg font-medium">30 Hours with ANC</p>
-                <p className="text-lg font-medium">50 Hours without ANC</p>
-                <p className="text-lg font-medium">5 min = 3 hours playback</p>
-                <p className="text-lg font-medium">Wireless Charging</p>
+              <h4 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Battery</h4>
+              <div className="space-y-3">
+                <p className="text-base md:text-lg font-medium">30 Hours with ANC</p>
+                <p className="text-base md:text-lg font-medium">50 Hours without ANC</p>
+                <p className="text-base md:text-lg font-medium">5 min = 3 hours playback</p>
+                <p className="text-base md:text-lg font-medium">Wireless Charging</p>
               </div>
             </div>
           </div>
@@ -281,7 +287,7 @@ export default function Home() {
       </section>
 
       {/* Final CTA */}
-      <section className="py-32 relative overflow-hidden">
+      <section className="py-20 md:py-32 relative overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <Image 
             src={heroImg?.imageUrl || ''} 
@@ -293,18 +299,18 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
         </div>
 
-        <div className="max-w-4xl mx-auto px-6 text-center space-y-10">
-          <h2 className="text-5xl md:text-7xl font-extrabold tracking-tighter">
+        <div className="max-w-4xl mx-auto px-6 text-center space-y-8 md:space-y-10">
+          <h2 className="text-4xl md:text-7xl font-extrabold tracking-tighter">
             Elevate Your <br />
             <span className="text-primary">Sonic Journey.</span>
           </h2>
-          <p className="text-xl text-muted-foreground max-w-xl mx-auto">
+          <p className="text-lg md:text-xl text-muted-foreground max-w-xl mx-auto">
             Available in 5 premium finishes. Ships with a premium protective case and lossless audio cable.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-6 pt-4">
             <Button 
               size="lg" 
-              className="h-16 px-12 rounded-full text-xl font-bold bg-primary hover:bg-primary/90 shadow-2xl shadow-primary/20"
+              className="w-full sm:w-auto h-14 md:h-16 px-10 md:px-12 rounded-full text-lg md:text-xl font-bold bg-primary hover:bg-primary/90 shadow-2xl shadow-primary/20"
               onClick={() => handleAction("Purchase")}
             >
               Buy Now — $349
@@ -318,10 +324,10 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="py-20 border-t border-white/5">
+      <footer className="py-12 md:py-20 border-t border-white/5">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="grid md:grid-cols-4 gap-12 mb-20">
-            <div className="space-y-6 col-span-2">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-16 md:mb-20">
+            <div className="space-y-6 sm:col-span-2">
               <div className="flex items-center gap-2">
                 <div className="size-8 bg-primary rounded-lg flex items-center justify-center">
                   <Music4 className="text-white size-5" />
@@ -339,7 +345,7 @@ export default function Home() {
             </div>
             <div>
               <h4 className="font-bold mb-6">Product</h4>
-              <ul className="space-y-4 text-muted-foreground">
+              <ul className="space-y-4 text-sm text-muted-foreground">
                 <li onClick={() => handleAction("AuraPods Pro")} className="hover:text-primary cursor-pointer transition-colors">AuraPods Pro</li>
                 <li onClick={() => handleAction("Compare")} className="hover:text-primary cursor-pointer transition-colors">Compare Models</li>
                 <li onClick={() => handleAction("Accessories")} className="hover:text-primary cursor-pointer transition-colors">Accessories</li>
@@ -348,7 +354,7 @@ export default function Home() {
             </div>
             <div>
               <h4 className="font-bold mb-6">Support</h4>
-              <ul className="space-y-4 text-muted-foreground">
+              <ul className="space-y-4 text-sm text-muted-foreground">
                 <li onClick={() => handleAction("Support")} className="hover:text-primary cursor-pointer transition-colors">Contact Support</li>
                 <li onClick={() => handleAction("Manuals")} className="hover:text-primary cursor-pointer transition-colors">Manuals</li>
                 <li onClick={() => handleAction("Warranty")} className="hover:text-primary cursor-pointer transition-colors">Warranty</li>
@@ -356,9 +362,9 @@ export default function Home() {
               </ul>
             </div>
           </div>
-          <div className="flex flex-col md:flex-row items-center justify-between pt-8 border-t border-white/5 text-sm text-muted-foreground">
+          <div className="flex flex-col md:flex-row items-center justify-between pt-8 border-t border-white/5 text-xs text-muted-foreground">
             <p>© 2024 AuraPods. All rights reserved.</p>
-            <div className="flex gap-8 mt-4 md:mt-0">
+            <div className="flex gap-6 mt-4 md:mt-0">
               <span className="hover:text-white cursor-pointer transition-colors">Privacy Policy</span>
               <span className="hover:text-white cursor-pointer transition-colors">Terms of Service</span>
             </div>
