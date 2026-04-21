@@ -1,3 +1,28 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "aurapods-hero",
+      "description": "Close up of premium purple headphones showing sleek texture",
+      "imageUrl": "https://picsum.photos/seed/aurapods1/1200/800",
+      "imageHint": "premium purple headphones"
+    },
+    {
+      "id": "aurapods-lifestyle",
+      "description": "A stylish person wearing purple headphones in a modern urban setting",
+      "imageUrl": "https://picsum.photos/seed/aurapods2/800/600",
+      "imageHint": "lifestyle headphones"
+    },
+    {
+      "id": "aurapods-detail-1",
+      "description": "Macro shot of the soft ear cushion and stitching",
+      "imageUrl": "https://picsum.photos/seed/aurapods3/600/400",
+      "imageHint": "earphone cushion"
+    },
+    {
+      "id": "aurapods-detail-2",
+      "description": "The sleek headband adjustment mechanism with metallic accents",
+      "imageUrl": "https://picsum.photos/seed/aurapods4/600/400",
+      "imageHint": "headphone detail"
+    }
+  ]
 }
