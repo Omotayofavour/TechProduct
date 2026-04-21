@@ -87,25 +87,25 @@ export default function HeadphoneModel({ mainColor = '#FFB7C5' }: HeadphoneModel
     // 2. Cat Ears - Positioned at the TOP
     const earShape = new THREE.ConeGeometry(0.4, 0.7, 32);
     
-    // Left Ear (Attached to top of headband)
+    // Left Ear (Attached to top of headband, pushed higher)
     const leftEar = new THREE.Mesh(earShape, mainMaterial);
-    leftEar.position.set(-1.1, 2.05, 0);
+    leftEar.position.set(-1.1, 2.15, 0);
     leftEar.rotation.z = 0.45;
     headphoneGroup.add(leftEar);
 
     const leftLed = new THREE.Mesh(new THREE.ConeGeometry(0.25, 0.4, 32), ledMaterial);
-    leftLed.position.set(-1.1, 2.05, 0.1);
+    leftLed.position.set(-1.1, 2.15, 0.1);
     leftLed.rotation.z = 0.45;
     headphoneGroup.add(leftLed);
 
-    // Right Ear (Attached to top of headband)
+    // Right Ear (Attached to top of headband, pushed higher)
     const rightEar = new THREE.Mesh(earShape, mainMaterial);
-    rightEar.position.set(1.1, 2.05, 0);
+    rightEar.position.set(1.1, 2.15, 0);
     rightEar.rotation.z = -0.45;
     headphoneGroup.add(rightEar);
 
     const rightLed = new THREE.Mesh(new THREE.ConeGeometry(0.25, 0.4, 32), ledMaterial);
-    rightLed.position.set(1.1, 2.05, 0.1);
+    rightLed.position.set(1.1, 2.15, 0.1);
     rightLed.rotation.z = -0.45;
     headphoneGroup.add(rightLed);
 
